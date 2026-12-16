@@ -29,12 +29,12 @@ function drawScene(gl, programInfo, buffers, cubeRotation) {
   // the center of the scene.
   const modelViewMatrix = mat4.create();
 
-  // Now move the drawing position a bit to where we want to
-  // start drawing the square.
+  // Move the cube 6 units away from the camera along the Z axis so it sits
+  // inside the visible frustum (between zNear and zFar).
   mat4.translate(
     modelViewMatrix, // destination matrix
     modelViewMatrix, // matrix to translate
-    [-0.0, 0.0, -6.0]
+    [0.0, 0.0, -6.0]
   ); // amount to translate
 
   mat4.rotate(
