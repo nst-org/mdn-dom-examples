@@ -56,42 +56,34 @@ function displayNewImage(e) {
   // Remove the blue highlight class
   thumbs.forEach((thumb) => thumb.classList.remove("thumb-select-highlight"));
 
+  // Determine the next image index and transition type from the control used
+  let transitionType;
+
   if (e.target === prevBtn) {
-    // Code to display the new image if the prev button was pressed
     newId = curId - 1;
-    document.startViewTransition({
-      update: () => {
-        displayedImage.src = `${baseURL}${images[newId].filename}`;
-        displayedImage.alt = images[newId].alt;
-        displayedImage.setAttribute("data-id", newId);
-        caption.textContent = images[newId].alt;
-      },
-      types: ["backwards"],
-    });
+    transitionType = "backwards";
   } else if (e.target === nextBtn) {
-    // Code to display the new image if the next button was pressed
     newId = curId + 1;
+    transitionType = "forwards";
+  } else {
+    newId = Number(e.target.id);
+    transitionType = "upwards";
+  }
+
+  const updateDisplayedImage = () => {
+    displayedImage.src = `${baseURL}${images[newId].filename}`;
+    displayedImage.alt = images[newId].alt;
+    displayedImage.setAttribute("data-id", newId);
+    caption.textContent = images[newId].alt;
+  };
+
+  if (document.startViewTransition) {
     document.startViewTransition({
-      update: () => {
-        displayedImage.src = `${baseURL}${images[newId].filename}`;
-        displayedImage.alt = images[newId].alt;
-        displayedImage.setAttribute("data-id", newId);
-        caption.textContent = images[newId].alt;
-      },
-      types: ["forwards"],
+      update: updateDisplayedImage,
+      types: [transitionType],
     });
   } else {
-    // Code to display new the new image if a thumbnail was pressed
-    newId = Number(e.target.id);
-    document.startViewTransition({
-      update: () => {
-        displayedImage.src = e.target.src;
-        displayedImage.alt = e.target.alt;
-        displayedImage.setAttribute("data-id", newId);
-        caption.textContent = e.target.alt;
-      },
-      types: ["upwards"],
-    });
+    updateDisplayedImage();
   }
 
   // Find the thumbnail that has been displayed and add the blue highlight to it
