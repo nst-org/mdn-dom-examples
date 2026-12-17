@@ -18,10 +18,6 @@ Specifically, each of these examples pairs with an article in the MDN
 - [Sample 7](https://mdn.github.io/dom-examples/webgl-examples/tutorial/sample7/)
 - [Sample 8](https://mdn.github.io/dom-examples/webgl-examples/tutorial/sample8/)
 
-### Additional example
-
-- [Tetrahedron](https://mdn.github.io/dom-examples/webgl-examples/tutorial/tetrahedron/)
-
 ## Installing and testing
 
 If you choose to fork or clone these examples to experiment with them,
