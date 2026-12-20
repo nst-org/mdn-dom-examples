@@ -50,8 +50,8 @@ async function processNewFile(fileHandle) {
   const deleteBtn = document.createElement("button");
   deleteBtn.textContent = "Delete";
 
-  // The button id is the file name, with the .txt part removed
-  const fileId = fileHandle.name.split(".")[0];
+  // The button id is the complete file name
+  const fileId = fileHandle.name;
   deleteBtn.id = fileId;
   saveList.appendChild(listItem);
   listItem.appendChild(deleteBtn);
@@ -65,12 +65,12 @@ async function deleteFile(e) {
   // Walk through each file handle in the array
   for (const handle of savedFileRefs) {
     // When we find a match between a stored handle and the button id
-    if (handle.name === e.target.id + ".txt") {
+    if (handle.name === e.target.id) {
       // Remove the file from the file system
       await handle.remove();
       // remove the file handle reference form the array
       savedFileRefs = savedFileRefs.filter(
-        (handle) => handle.name !== e.target.id + ".txt"
+        (handle) => handle.name !== e.target.id
       );
       // Delete the corresponding list item from the UI
       e.target.parentElement.parentElement.removeChild(e.target.parentElement);
