@@ -47,7 +47,9 @@
           // If dropped items aren't files, reject them
           if (ev.dataTransfer.items[i].kind === 'file') {
             var file = ev.dataTransfer.items[i].getAsFile();
-            console.log('... file[' + i + '].name = ' + file.name);
+            if (file) {
+              console.log('... file[' + i + '].name = ' + file.name);
+            }
           }
         }
       } else {
