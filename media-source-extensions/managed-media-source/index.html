@@ -88,9 +88,18 @@
 
           source.addEventListener("startstreaming", async () => {
             log("startstreaming — fetching media data…");
-            const response = await fetch(videoUrl);
-            const data = await response.arrayBuffer();
-            sourceBuffer.appendBuffer(data);
+            try {
+              const response = await fetch(videoUrl);
+              if (!response.ok) {
+                throw new Error(
+                  `HTTP ${response.status} ${response.statusText}`,
+                );
+              }
+              const data = await response.arrayBuffer();
+              sourceBuffer.appendBuffer(data);
+            } catch (err) {
+              log(`Error loading media: ${err.message}`);
+            }
           });
 
           source.addEventListener("endstreaming", () => {
